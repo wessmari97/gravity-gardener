@@ -103,16 +103,34 @@ export function stageFusionPair(world) {
   return fusedAt !== null;
 }
 
+/** Step the world until every comet in flight has resolved. */
+function settle(world) {
+  for (let i = 0; i < 240; i += 1) {
+    world.step(STEP);
+    if (world.state.comets.length === 0) break;
+  }
+}
+
 /**
  * Set `world` to the named scene and return the screen to draw over it.
- * cover: Frostmere mid-transformation, an Ice and a Solar comet fusing.
- * howto: the rules panel over a fresh world. then-now: a blooming world
- * under the split-view slider. end: the gallery after three worlds bloom.
+ * cover: Frostmere mid-transformation, an Ice and a Solar comet fusing,
+ * under the cover's teaching strip. starmap: the star chart itself — one
+ * world bloomed, one growing, three still dead, every problem labelled.
+ * then-now: a blooming world under the split-view slider. end: the gallery
+ * after three worlds bloom.
  */
 export function stageShot(name, world) {
   world.reset();
   if (name === 'howto') {
     return { screen: 'play', howto: true };
+  }
+  if (name === 'starmap') {
+    world.state.current = 0;
+    runPlan(world, BLOOM_PLANS[0]);
+    world.state.current = 1;
+    runPlan(world, BLOOM_PLANS[1].slice(0, 6));
+    world.state.current = 0;
+    return { screen: 'map', howto: false };
   }
   if (name === 'end') {
     for (let index = 0; index < 3; index += 1) {
@@ -129,7 +147,14 @@ export function stageShot(name, world) {
     return { screen: 'gallery', howto: false };
   }
   if (name === 'then-now') {
-    runPlan(world, BLOOM_PLANS[0]);
+    // All but the last three Bio comets, then one real fusion, then the
+    // seeds that finish the bloom — so the log beside the slider tells the
+    // whole story (fusion included) and the bloom banner is still fresh.
+    const plan = BLOOM_PLANS[0];
+    runPlan(world, plan.slice(0, plan.length - 3));
+    stageFusionPair(world);
+    settle(world);
+    runPlan(world, plan.slice(plan.length - 3));
     world.state.slider = { on: true, x: 0.45 };
     return { screen: 'play', howto: false };
   }
@@ -144,7 +169,7 @@ export function stageShot(name, world) {
     if (world.state.comets.length === 0) break;
   }
   stageFusionPair(world);
-  return { screen: 'play', howto: false };
+  return { screen: 'play', howto: false, cover: true };
 }
 
 /** Small helper for the test harness: how bloomed is the current world. */

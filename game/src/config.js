@@ -80,6 +80,7 @@ export const BLOOM_RULE = { life: 65, water: 45, tempMin: 35, tempMax: 65, stabi
 export const WORLDS = [
   {
     key: 'frostmere', name: 'Frostmere', tag: 'THE FROZEN WORLD',
+    problem: 'Frozen solid — warm it before you seed it',
     challenge: 'Frozen solid — short on energy. Warm it before you seed it; too much ice deepens the freeze.',
     start: { water: 65, energy: 8, life: 0, temp: 12, stability: 70, structure: 30 },
     dead: ['#7a6a58', '#5d4f42', '#8a7a68'], living: ['#3f7fbf', '#4fae62', '#8fd8ff'],
@@ -87,6 +88,7 @@ export const WORLDS = [
   },
   {
     key: 'cinder', name: 'Cinder', tag: 'THE SCORCHED WORLD',
+    problem: 'Scorched — cool it with ice first',
     challenge: 'Scorched — one more flare from overheating. Cool it with ice before anything can grow.',
     start: { water: 8, energy: 78, life: 0, temp: 82, stability: 55, structure: 45 },
     dead: ['#8a4a32', '#6b3524', '#a85f3d'], living: ['#c96a2e', '#4fae62', '#ffd166'],
@@ -94,6 +96,7 @@ export const WORLDS = [
   },
   {
     key: 'dusthollow', name: 'Dusthollow', tag: 'THE OCEANLESS WORLD',
+    problem: 'No oceans at all — bring water first',
     challenge: 'No oceans at all. Bring water first — seeds sown on dust just blow away.',
     start: { water: 0, energy: 42, life: 6, temp: 48, stability: 60, structure: 50 },
     dead: ['#9a8258', '#7a6544', '#b09a6a'], living: ['#3f7fbf', '#6fbf4f', '#e8d27a'],
@@ -101,6 +104,7 @@ export const WORLDS = [
   },
   {
     key: 'vexmarsh', name: 'Vexmarsh', tag: 'THE TOXIC WORLD',
+    problem: 'Toxic skies — crystal steadies the air',
     challenge: 'Toxic skies, the air itself unravels. Crystal steadies the atmosphere — then seed.',
     start: { water: 28, energy: 30, life: 0, temp: 45, stability: 22, structure: 35 },
     dead: ['#6a7a4a', '#4f5d38', '#7d8a55'], living: ['#4f9a8a', '#8fd07a', '#c9e8a0'],
@@ -108,6 +112,7 @@ export const WORLDS = [
   },
   {
     key: 'skerritt', name: 'Skerritt', tag: 'THE VOLATILE WORLD',
+    problem: 'Wild orbit — comets drift off course',
     challenge: 'A wild, wobbling orbit — comets drift off course. Aim true and mind the pull.',
     start: { water: 30, energy: 34, life: 12, temp: 50, stability: 40, structure: 40 },
     dead: ['#7a6a8a', '#5d5170', '#8d7a9e'], living: ['#5f6fd8', '#4fae8a', '#a8c8ff'],
@@ -144,3 +149,13 @@ export const UPGRADES = [
 export const BASE_MAX_COMETS = 2;
 export const BASE_MAX_SPEED = 420;
 export const BASE_BIO_LIFE = 12;
+
+// The gallery line for a world the gardener has not reached yet — one per
+// world, each its own, so no two cards in the gallery ever read the same.
+export const WAITING_LINES = {
+  frostmere: 'Ice-locked and silent — waiting for its first warm rain.',
+  cinder: 'Ash over embers — waiting for a cooling rain.',
+  dusthollow: 'Dry as bone — waiting for its first ocean.',
+  vexmarsh: 'Toxic mist, untested — waiting for air that holds.',
+  skerritt: 'Dark and drifting — waiting for one true aim.',
+};

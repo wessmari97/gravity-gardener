@@ -1,7 +1,7 @@
 // Gravity Gardener — everything the eye sees. One job: paint the state onto
 // the canvas. Watercolor storybook planets on deep indigo space, cream paper
 // panels, and every number labelled with what it means and why it matters.
-import { COMET_ORDER, COMET_TYPES, FUSIONS, MISSION_TARGET, PLANET, SKIFF, UPGRADES, VIEW_H, VIEW_W, WORLDS } from './config.js';
+import { COMET_ORDER, COMET_TYPES, FUSIONS, MISSION_TARGET, PLANET, SKIFF, UPGRADES, VIEW_H, VIEW_W, WAITING_LINES, WORLDS } from './config.js';
 import { bloomOf } from './world.js';
 import { createRandom } from './random.js';
 
@@ -324,10 +324,30 @@ export function createRenderer(canvas) {
     text(ctx, `Power ${Math.round(speed)} — ${cometName(state.selected)} comet`, SKIFF.x + 120, SKIFF.y - 60, '700 15px Georgia, serif', GOLD, 'center');
   }
 
+  /**
+   * The cover's teaching strip, drawn only for the cover screenshot: the
+   * twist in one line, the whole game as three numbered steps, and one
+   * fusion worked out in numbers — the recipe and payoff the staged frame
+   * below it is showing live (an Ice and a Solar comet, fused mid-flight).
+   */
+  function drawCoverCallout() {
+    const fusion = FUSIONS['ice+solar'];
+    ctx.fillStyle = 'rgba(10,8,30,0.9)';
+    rr(ctx, 16, 66, 872, 92, 10);
+    ctx.fill();
+    ctx.strokeStyle = GOLD;
+    ctx.lineWidth = 2;
+    rr(ctx, 16, 66, 872, 92, 10);
+    ctx.stroke();
+    text(ctx, '✦ THE TWIST — comets fuse mid-flight', 32, 96, '700 22px Georgia, serif', GOLD);
+    text(ctx, '1  SLING a comet from the skiff   ·   2  FUSE two comets in mid-air   ·   3  WATCH the dead world bloom', 32, 124, '15px Georgia, serif', CREAM);
+    text(ctx, `Ice + Solar = ${fusion.name}: ${fusion.blurb}`, 32, 148, '700 14px Georgia, serif', fusion.color);
+  }
+
   return {
     ctx, drawBackground, drawPlanet, drawSkiff, drawComets, drawAim,
     drawTopBar, drawWorldCard, drawLogCard, drawUpgradeCard, drawPanelButtons,
-    drawTypeBar, drawWarnBar, drawFusionFlash, drawBanner, drawMap, drawGallery, drawHowto,
+    drawTypeBar, drawWarnBar, drawFusionFlash, drawBanner, drawMap, drawGallery, drawHowto, drawCoverCallout,
   };
 
   // ---- Top bar, panels and screens (defined below, hoisted by closure) ----
@@ -565,8 +585,9 @@ export function createRenderer(canvas) {
       ctx.arc(node.x, node.y, node.r + (hovered ? 6 : 0), 0, Math.PI * 2);
       ctx.stroke();
       text(ctx, def.name.toUpperCase(), node.x, node.y + node.r + 24, '700 18px Georgia, serif', CREAM, 'center');
-      text(ctx, w.bloomed ? '★ BLOOMED' : bloom > 0.05 ? `Bloom ${Math.round(bloom * 100)}% — growing` : 'Dead — needs you', node.x, node.y + node.r + 46, '14px Georgia, serif', w.bloomed ? '#8fe388' : GOLD, 'center');
+      text(ctx, w.bloomed ? '★ BLOOMED' : bloom > 0.05 ? `Bloom ${Math.round(bloom * 100)}%` : 'Dead — needs you', node.x, node.y + node.r + 46, '14px Georgia, serif', w.bloomed ? '#8fe388' : GOLD, 'center');
       text(ctx, def.tag, node.x, node.y + node.r + 66, '12px Georgia, serif', 'rgba(245,234,210,0.65)', 'center');
+      text(ctx, def.problem, node.x, node.y + node.r + 86, '700 13px Georgia, serif', 'rgba(245,234,210,0.9)', 'center');
     });
     text(ctx, 'Click a world to garden it  ·  Drag comets from the skiff  ·  Fuse them mid-flight for new effects', 640, 740, '15px Georgia, serif', CREAM, 'center');
     text(ctx, 'Then / Now slider (T) shows any world dead beside living — the change is the point.', 640, 766, '14px Georgia, serif', 'rgba(245,234,210,0.7)', 'center');
@@ -615,7 +636,7 @@ export function createRenderer(canvas) {
       ctx.stroke();
       text(ctx, w.def.name.toUpperCase(), px, y + 168, '700 17px Georgia, serif', INK, 'center');
       text(ctx, w.bloomed ? '★ BLOOMED' : `Bloom ${Math.round(bloom * 100)}%`, px, y + 190, '14px Georgia, serif', w.bloomed ? '#3d8b37' : '#7a5a2a', 'center');
-      const haiku = state.log.byWorld[w.def.name] || `Still waiting for rain — ${w.def.name} holds no line yet.`;
+      const haiku = state.log.byWorld[w.def.name] || WAITING_LINES[w.def.key];
       ctx.font = 'italic 14px Georgia, serif';
       ctx.fillStyle = INK;
       ctx.textAlign = 'left';

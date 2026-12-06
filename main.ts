@@ -17,9 +17,10 @@
 // are bought with life energy; the mission line and every resource figure stay on screen.
 //
 // The four screenshots in screenshots/ are the cover (a fusion mid-flight over
-// Frostmere), the how-to panel, the Then / Now slider on a blooming world, and the
-// Living Galaxy Gallery end screen — each one staged by game/src/shots.js from the
-// real rules, never a mockup.
+// Frostmere, under a strip that states the twist, the three steps and one fusion's
+// numbers), the star chart with all five worlds and their problems labelled, the
+// Then / Now slider on a blooming world, and the Living Galaxy Gallery end screen
+// — each one staged by game/src/shots.js from the real rules, never a mockup.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:

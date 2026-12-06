@@ -53,5 +53,5 @@ node serve.ts
 
 then open http://localhost:8080 — or serve `game/` with any static server.
 
-Screenshots are staged by `game/src/shots.js` (`?shot=cover|howto|then-now|end`),
+Screenshots are staged by `game/src/shots.js` (`?shot=cover|starmap|then-now|end`),
 each one playing the real rules forward from a fixed seed.

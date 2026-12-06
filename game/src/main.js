@@ -3,7 +3,7 @@
 // between three screens — star map, play, gallery — with a how-to overlay on
 // top of any of them.
 //
-// ?seed=N fixes the worlds. ?shot=cover|howto|then-now|end (with &seed=N)
+// ?seed=N fixes the worlds. ?shot=cover|starmap|then-now|end (with &seed=N)
 // stages that scene instead of running the loop, paints it twice and sets
 // window.__shotReady for a screenshot.
 import { COMET_ORDER, COMET_TYPES, MISSION_TARGET, PLANET, SKIFF, STEP } from './config.js';
@@ -32,7 +32,7 @@ function announce(message) {
 function runShot(name) {
   const staged = stageShot(name, world);
   const screen = staged.screen;
-  const ui = { howto: staged.howto, mouse: { x: 0, y: 0 }, drag: null, aimAngle: null, aimPower: 0 };
+  const ui = { howto: staged.howto, cover: staged.cover === true, mouse: { x: 0, y: 0 }, drag: null, aimAngle: null, aimPower: 0 };
   let painted = 0;
   function paint() {
     drawScreen(screen, ui);
@@ -95,6 +95,7 @@ function drawScreen(screen, ui) {
     r.drawWarnBar(world.warnings());
     r.drawFusionFlash(state);
     r.drawBanner(state);
+    if (ui.cover) r.drawCoverCallout();
   }
   if (ui.howto) r.drawHowto();
 }
